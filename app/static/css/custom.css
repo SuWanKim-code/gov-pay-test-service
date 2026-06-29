@@ -1,0 +1,179 @@
+"""
+/* GovPay-Zip Custom CSS — 모바일 375px ~ 데스크탑 1440px 반응형 + A11Y */
+/* Load via: st.markdown('<style>' + css + '</style>', unsafe_allow_html=True) */
+
+:root {
+  /* Government trust palette */
+  --gvz-blue: #003478;
+  --gvz-blue-light: #004aad;
+  --gvz-red: #dc3545;
+  --gvz-red-light: #dc3545;
+  --gvz-green: #28a745;
+  --gvz-bg: #fafaf8;
+  --gvz-surface: #ffffff;
+  --gvz-text: #1f2937;
+  --gvz-text-muted: #555555;
+  --gvz-border: #e5e5e5;
+
+  /* Typography — Pretendard 대체: 가짜 Pretendard fallback */
+  --font: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--gvz-text);
+  background: var(--gvz-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── 모바일 베이스 (375px) ─────────────────────────────────────────────────── */
+@media (max-width: 374px) {
+  body { font-size: 14px; }
+
+  /* Streamlit 요소 오버라이드 */
+  .stApp { padding: 0 0 2rem; }
+
+  /* 버튼 터치 영역 44×44px 확보 */
+  button[kind="primary"], .stButton > button {
+    min-height: 44px !important;
+    padding: 0.65rem 1.2rem !important;
+    font-size: 15px !important;
+    border-radius: var(--radius) !important;
+  }
+
+  .stTextInput > div > div > input,
+  .stSelectbox > label + div > div > select {
+    font-size: 14px !important;
+    min-height: 44px !important;
+    padding: 0.5rem 0.75rem !important;
+    border-radius: 8px !important;
+  }
+
+  /* expader: body text 14px */
+  .streamlit-expanderDetails {
+    font-size: 14px !important;
+  }
+
+  /* 카드: 1열 강제 */
+  div[data-testid="stVerticalBlock"] > div,
+  section.main .stExpander {
+    margin-bottom: 0.5rem !important;
+  }
+
+  /* 반응형 카드 그리드 (데스크탑에서 2열로 바뀜) */
+  .benefit-card {
+    padding: 12px 8px !important;
+  }
+
+  /* 뱃지 글자 작게 */
+  .badge {
+    font-size: 12px !important;
+    padding: 2px 6px !important;
+  }
+}
+
+/* ─── 태블릿 (600px ~ 767px) ────────────────────────────────────────────────── */
+@media (min-width: 375px) and (max-width: 767px) {
+  body { font-size: 15px; }
+
+  /* 작은 이득 카드 2열 가능 시 사용란 */
+  .stExpander {
+    margin-bottom: 0.75rem !important;
+  }
+}
+
+/* ─── 데스크탑 (768px ~ 1440px) ──────────────────────────────────────────────── */
+@media (min-width: 768px) {
+  body { font-size: 16px; }
+  .stApp { padding: 2rem; }
+
+  /* 데스크탑 폼: 2컬럼 */
+  .profile-form-row {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .profile-form-row > div { flex: 1; min-width: 200px; }
+
+  .stButton > button {
+    font-size: 16px !important;
+    padding: 0.75rem 1.5rem !important;
+  }
+
+  .streamlit-expanderDetails {
+    font-size: 15px !important;
+  }
+}
+
+/* ─── 큰 데스크탑 (1440px+) ─────────────────────────────────────────────────── */
+@media (min-width: 1440px) {
+  .stApp { max-width: 1200px; margin: 0 auto; }
+}
+
+/* ─── A11Y: 포커스 윤곽선 ────────────────────────────────────────────────────── */
+button:focus-visible,
+.stTextInput > div > div > input:focus-visible,
+.stSelectbox > label + div > div > select:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--gvz-blue-light) !important;
+  outline-offset: 2px !important;
+}
+
+/* ─── 호버 효과 ──────────────────────────────────────────────────────────────── */
+.stButton > button:hover {
+  background: var(--gvz-blue-light) !important;
+  opacity: 0.95;
+}
+
+.stLink > a:hover {
+  color: var(--gvz-blue) !important;
+}
+
+/* ─── 뱃지 (마감 임박 / 만료) ────────────────────────────────────────────────── */
+.badge-urgent {
+  background: #dc3545;
+  color: #fff;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 13px;
+  display: inline-block;
+}
+.badge-expired {
+  background: #9ca3af;
+  color: #fff;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 13px;
+  display: inline-block;
+}
+
+/* ─── expader 헤더 커스텀 ────────────────────────────────────────────────────── */
+.stExpanderClose:hover, .stExpanderClose:focus {
+  opacity: 0.9;
+}
+
+/* ─── info/error 카드 색상 ──────────────────────────────────────────────────── */
+.stAlert > div {
+  border-radius: 8px !important;
+  border-left: 4px solid var(--gvz-blue) !important;
+}
+.stAlert-error > div {
+  border-left: 4px solid var(--gvz-red) !important;
+}
+.stAlert-success > div {
+  border-left: 4px solid var(--gvz-green) !important;
+}
+
+/* ─── 링크 접근성 ────────────────────────────────────────────────────────────── */
+a[role="link"]:not(.stLink a):not(.stButton):not(.stDecorativeLink) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--gvz-blue);
+}

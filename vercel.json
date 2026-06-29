@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "buildCommand": "pip install -r requirements.txt",
+  "outputDirectory": "static",
+  "functions": {
+    "api/main.py": {
+      "runtime": "python3.11",
+      "includeFiles": "app/**/*.py"
+    }
+  },
+  "routes": [
+    { "src": "/api/(.*)", "dest": "/api/main.py" },
+    { "src": "/(.*)", "dest": "/static/index.html" }
+  ]
+}
